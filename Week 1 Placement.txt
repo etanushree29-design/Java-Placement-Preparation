@@ -1,0 +1,1771 @@
+DAY 1
+
+1) swapping three variable without using extra variable:
+
+public class Main
+{
+	public static void main(String[] args) {
+		int a = 10, b = 20, c = 30;
+        a = a + b + c;
+        b = a - (b + c);
+        c = a - (b + c);
+        a = a - (b + c);
+        System.out.println("After swapping:");
+        System.out.println("a = " + a + ", b = " + b + ", c = " + c);
+	}
+}
+
+ 
+2) reverse a number only using / and % ,without using && , predefined and extra variable :
+
+
+public class Main
+{
+	public static void main(String[] args) {
+		int num = 12345;
+        System.out.print(num%10);
+        num = num/10;
+        System.out.print(num%10);
+        num = num/10;
+        System.out.print(num%10);
+        num = num/10;
+        System.out.print(num%10);
+        num = num/10;
+        System.out.print(num%10);
+        num = num/10;
+	}
+}
+
+
+3) Increment and decrement operator :
+
+public class Main
+{
+	public static void main(String[] args) {
+		int a=5;
+		int b;
+        System.out.println("a is: "+a);
+        b=a++;
+        System.out.println("a is: "+a);
+        System.out.println("b is: "+b);
+        b=++a;
+        System.out.println("a is: "+a);
+        System.out.println("b is: "+b);
+        b=a--;
+        System.out.println("a is: "+a);
+        System.out.println("b is: "+b);
+        b=--a;
+        System.out.println("a is: "+a);
+        System.out.println("b is: "+b);
+	}
+}
+
+
+4) Area of circle and the use of "f" in float :
+
+
+import java.util.Scanner;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc= new Scanner(System.in);
+		System.out.println("Enter Radius: ");
+		int r=sc.nextInt();
+		float pi= 3.144f;
+		float area= pi*r*r;
+		System.out.println("Area: "+area);
+	}
+}
+
+
+
+5) bitwise operator
+
+public class Main
+{
+	public static void main(String[] args) {
+		int a=60;   // 0011 1100
+		int b=13;   // 0000 1101
+		int c;
+		c=a&b;
+		System.out.println("And is: "+c);
+		c=a|b;
+		System.out.println("Or is: "+c);
+		c=a^b;
+		System.out.println("XOR is: "+c);
+		c=~a;
+		System.out.println("NOT is: "+c);
+	
+	}
+}
+
+
+-------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------
+
+
+DAY 2
+
+1.Bulb Switcher ( LeetCode - 319 ) :
+
+class Solution {
+    public int bulbSwitch(int n) {
+        return(int)Math.sqrt(n);
+    }
+}
+
+// Math - predefined class . sqrt is the method of Math
+// (int) - Type casting 
+
+
+
+
+2) Condition Statement (if...else) :
+
+
+
+import java.util.Scanner ;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc =new Scanner (System.in);
+	    int num= sc.nextInt();
+	    if(num>=0 && num<10)
+	        System.out.println("Single Digit");
+	    else if (num >=10 && num<100){
+		    System.out.println("Double Digit");
+		}else if (num >= 100 && num < 1000){
+		    System.out.println("Triple Digit");
+		}else if (num >= 1000 && num< 10000){
+		    System.out.println("Four Digit");
+		}else {
+		    System.out.println("Invalid Digit");
+		}
+	    
+	}
+}
+
+--------------------------------------------------------------------------------------------
+
+
+ASCII 
+0 - NULL
+1-31 Non Printable character (alt, delete , enter...,etc)
+32      space
+48-57   Numbers
+65-90   Capital letters
+97-122  Small letter
+33-47 , 58-64 , 91-96 , 123-126(Sysmbols) , from 127 (Extended ASCII )
+
+
+-----------------------------------------------------------------------------------------------
+
+
+3) program to find ASCII Value :
+
+import java.util.Scanner ;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc =new Scanner (System.in);
+	    char ch = sc.next().charAt(0);  // to seperate a single Character from a String
+	    int a= ch;
+	    System.out.println(ch+" - ASCII is : "+ a);
+	    if (a>= 65 && a<=90){
+	        System.out.println("Capital Letter");
+	    }
+	    else if (a>=97 && a<= 122){
+	        System.out.println("Small Letter");
+	    }
+	    else if (a>=48 && a<= 57){
+	        System.out.println("Numbers");
+	    }
+	    else{
+	        System.out.println("Symbols");
+	    }
+	}
+}
+
+
+
+
+4) Switch case
+
+import java.util.Scanner ;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc =new Scanner (System.in);
+	    char ch = sc.next().charAt(0);  // to seperate a single Character from a String
+	    switch(ch){
+	        case 'a':
+	        case 'e':
+	        case 'i':
+	        case 'o':
+	        case 'u':
+	        case 'A':
+	        case 'E':
+	        case 'I':
+	        case 'O':
+	        case 'U':
+	        System.out.println(ch+" is Vowel");
+	        break;
+	        default:
+	            System.out.println(ch+" is not a Vowel");
+	        break;
+	    }
+	}
+}
+
+
+4) Month and Season printing using Switch case :
+
+
+import java.util.Scanner ;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc =new Scanner (System.in);
+	    String month = sc.nextLine();  // to seperate a single Character from a String
+	    switch(month){
+	       case "Dec" , " Jan" , "Feb" :
+	          System.out.println("Winter");
+	           break;
+	       case "Mar" ,"May" , "April":
+	           System.out.println("Spring");
+	           break;
+	       case "June" , " July" , "Aug":
+	           System.out.println("Summer");
+	           break;
+	       case "Sep" , "Oct" , "Nov" :
+	           System.out.println("Autumn");
+	           break;
+	   
+	    }
+	}
+}
+
+
+5)Factorial Number:
+
+import java.util.Scanner ;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc =new Scanner (System.in);
+	    System.out.print("Enter No: ");
+	    int num=sc.nextInt();
+	    int f1=1,f2=0,f3=1;
+	    
+	    for(int i=1;i<= num;i++){
+	        f3=f1+f2;
+	        f1=f2;
+	        f2=f3;
+	        System.out.println(f3);
+	        
+	    }
+	}
+}
+
+
+6)Armstrong Number (3 digit ) :
+
+
+import java.util.Scanner ;
+public class Main
+{
+	public static void main(String[] args) {
+	   Scanner sc =new Scanner (System.in);
+	   System.out.print("Enter a number: ");
+        int num = sc.nextInt();
+        int sum=0,a, m;
+        m=num;
+        while(num>=1){
+            a=num%10;
+            sum=sum+(a*a*a);
+            num=num/10;
+        }
+        if (sum == m) {
+            System.out.println("Armstrong Number");
+        } else {
+            System.out.println("Not an Armstrong Number");
+        }
+	}
+}
+
+
+
+
+7) Maxima and minima of an integer:
+
+
+
+import java.util.Scanner ;
+public class Main
+{
+	public static void main(String[] args) {
+	    int max=Integer.MAX_VALUE;
+	    int min=Integer.MIN_VALUE;
+	    System.out.println("Range upper limit: "+max);
+	    System.out.println("Range lower limit: "+min);
+	}
+}
+
+OUTPUT:
+Range upper limit: 2147483647
+Range lower limit: -2147483648
+
+
+
+-------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------
+
+
+DAY 3 :
+
+UNICODE : https://www.ssec.wisc.edu/~tomw/java/unicode.html
+JAVA and PYTHON supports Unicode character
+Unicode supports all human languages including ASCII
+More than 65533 Unicode character
+Tamil letters : 2944 to 3073
+
+--------------------------------------------------------------------------------
+
+
+
+
+1)AMSTRONG NUMBERS printing :
+
+class Main {
+    public static void main(String[] args) {
+       for (int i=10 ; i<10000 ; i++){
+           int temp=i, dig=0 , sum=0;     // Multiple Declaration Statement
+           for(int j=temp; j>0; j=j/10){   // to calculate digit
+               dig++;
+           }
+           temp =i;
+           for(int k=temp ; k>0; k=k/10){
+               int digit = k%10;
+               int pow =1;
+               for (int m=1;m<=dig;m++){
+                   pow = pow *digit;
+               }
+                   sum = sum+pow;
+            }
+               if(sum==i)
+                   System.out.print(i+" ");
+           
+y
+       }
+    }
+}
+
+
+
+2) Python code to print Unicode charcter:
+
+for i in range(2944,3072):
+    print(chr(i),end=' ')
+
+
+------------------------------------------------------------------------------------
+
+
+EMOJI : https://unicode.org/emoji/charts/full-emoji-list.html
+Surrogate Pair Calculator : https://www.russellcottrell.com/greek/utilities/SurrogatePairCalculator.htm
+
+3) Emoji printing :
+
+import java.util.Scanner;
+class Main{
+    public static void main(String[] args) {
+          System.out.print("\uD83D\uDE00");
+    }
+}
+
+
+------------------------------------------------------------------------------------
+
+
+4)  Example of call by value
+
+class Swap
+{
+void method(int a,int b) // Parameterized method
+{
+int temp=a;
+a=b;
+b=temp;
+}
+}
+class Main1
+{
+public static void main(String args[]) // Entry point
+{
+Swap s=new Swap();
+int a=10;
+int b=5;
+s.method(a,b);
+System.out.println("a is : " + a);
+System.out.println("b is : " + b);
+}
+}
+
+
+5)  Example of call by ref
+
+class Swap
+{
+int a;
+int b;
+void method() // Parameterized method
+{
+int temp=a;
+a=b;
+b=temp;
+}
+}
+class Main1
+{
+public static void main(String args[]) // Entry point
+{
+Swap s=new Swap();
+s.a=10;
+s.b=5;
+s.method();
+System.out.println("a is : " + s.a);
+System.out.println("b is : " + s.b);
+}
+}
+
+--------------------------------------------------------------
+
+Difference brtween parameter and argument:
+
+-------------------------------------------------------
+Types Pattern
+ 
+1.Star pattern
+2. Number
+3. Pyramid pattern
+4. Hallow pattern
+5. Alphabet
+
+---------------------------------------------------------------
+
+Rules:
+
+1. How many rows needed ?
+2. How many column needed 
+3. What to print in a cell ?
+( Cell is a combination of rows and columns )
+
+------------------------------------------------------------
+
+
+6)
+
+a)
+
+import java.util.Scanner ;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+         System.out.print("Enter a number: ");
+        int no=sc.nextInt();
+        for(int i=1;i<=no;i++){
+            for(int j=1;j<=i;j++){
+                System.out.print(j+" ");
+            }
+            System.out.println();
+        }
+        
+    }
+}
+
+OUTPUT :
+
+Enter a number: 5
+1 
+1 2 
+1 2 3 
+1 2 3 4 
+1 2 3 4 5 
+
+
+b)
+
+import java.util.Scanner ;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.print("Enter a number: ");
+        int no=sc.nextInt();
+        for(int i=1;i<=no;i++){
+            for(int j=1;j<=i;j++){
+                System.out.print(i+" ");
+            }
+            System.out.println();
+        }
+        
+   }
+}
+
+OUTPUT :
+
+1
+2 2
+3 3 3
+4 4 4 4
+5 5 5 5 5
+
+
+c)
+
+import java.util.Scanner ;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+         System.out.print("Enter a number: ");
+        int no=sc.nextInt();
+        int a=1;
+        for(int i=1;i<=no;i++){
+            for(int j=1;j<=i;j++){
+                System.out.print(a+++" ");
+            }
+            System.out.println();
+        }
+        
+    }
+}
+
+
+d)
+
+import java.util.Scanner ;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+         System.out.print("Enter a number: ");
+        int no=sc.nextInt();
+        
+        for(int i=1;i<=no;i++){
+            for(int s=i;s<=no;s++){
+                System.out.print(" ");
+            }
+            for(int j=1;j<=i;j++){
+                System.out.print(j+" ");
+            }
+            System.out.println();
+        }
+        
+    }
+}
+
+
+
+output
+     1
+    1 2
+   1 2 3
+  1 2 3 4
+ 1 2 3 4 5
+
+
+e)
+
+import java.util.Scanner ;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+         System.out.print("Enter a number: ");
+        int no=sc.nextInt();
+        
+        for(int i=1;i<=no;i++){
+            for(int s=i;s<=no;s++){
+                System.out.print(" ");
+            }
+            for(int j=1;j<=i;j++){
+                System.out.print(j+" ");
+            }
+            System.out.println();
+        }
+        for(int i=no;i>=1;i--){
+            for(int s=i;s<=no;s++){
+                System.out.print(" ");
+            }
+            for(int j=1;j<=i;j++){
+                System.out.print(j+" ");
+            }
+            System.out.println();
+        }
+    }
+}
+
+
+output
+
+     1
+    1 2
+   1 2 3
+  1 2 3 4
+ 1 2 3 4 5
+  1 2 3 4
+   1 2 3 
+    1 2 
+     1
+
+
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+
+DAY 4
+
+
+1) Hallow shape printing:
+
+import java.util.Scanner;
+class Main
+{
+    public static void main(String args[]){ 
+        Scanner sc=new Scanner(System.in);
+        System.out.print("Enter No : " );
+        int no=sc.nextInt();
+
+        for(int i=1;i<=no;i++) // outer for
+        {
+        	for(int j=1;j<=no;j++) {// inner for 
+        	  if(i==1|| j==1 || i==no || j== no )
+	             System.out.print("*");
+              else
+	             System.out.print(" ");
+         	}
+    	System.out.println();
+        } // i++
+    }
+}
+
+
+OUTPUT :
+
+Enter No : 5
+*****
+*   *
+*   *
+*   *
+*****
+
+---------------------------------------------------------------------------------------
+
+2) X - Pattern
+
+import java.util.Scanner;
+class Main
+{
+    public static void main(String args[]){ 
+        Scanner sc=new Scanner(System.in);
+        System.out.print("Enter No : " );
+        int no=sc.nextInt();
+        for(int i=0 ;i<no;i++) // outer for
+        {
+        	for(int j=0;j<no;j++) { // inner for 
+        	  if(i==j || (i+j)==no-1 )
+	             System.out.print("*");
+              else
+	             System.out.print(" ");
+         	}
+    	System.out.println();
+        } // i++
+    }
+}
+
+OUTPUT :
+
+Enter No : 7
+*     *
+ *   * 
+  * *  
+   *   
+  * *  
+ *   * 
+*     *
+
+-----------------------------------------------------------------------------------------
+
+C , D , E , F , H , I , J , K , L , M , N , P , Q , R , S , T , U , V , W , X , Y , Z
+
+-----------------------------------------------------------------------------------------
+
+
+3) Alphabet letters printing :
+
+
+import java.util.Scanner;
+class Main
+{
+    public static void main(String args[]){ 
+        Scanner sc=new Scanner(System.in);
+        System.out.print("Enter No : " );
+        int no=sc.nextInt();
+        for(int i=1 ;i<=no;i++) // outer for
+        {
+            int a=65;
+        	for(int j=1;j<=i;j++) { // inner for 
+	             System.out.print((char)a+" ");
+	             a++;
+         	}
+    	System.out.println();
+        } // i++
+    }
+}
+
+OUTOUT :
+
+Enter No : 5
+A 
+A B 
+A B C 
+A B C D 
+A B C D E 
+
+---------------------------------------------------------------------------------------
+
+4)
+
+import java.util.Scanner;
+class Main
+{
+    public static void main(String args[]){ 
+        Scanner sc=new Scanner(System.in);
+        System.out.print("Enter No : " );
+        int no=sc.nextInt();
+        int a=65;
+        for(int i=1 ;i<=no;i++) // outer for
+        {
+         
+        	for(int j=1;j<=i;j++) { // inner for 
+	             System.out.print((char)a+" ");
+	             a++;
+         	}
+    	System.out.println();
+        } // i++
+    }
+}
+
+OUTPUT :
+
+Enter No : 6
+A 
+B C 
+D E F 
+G H I J 
+K L M N O 
+P Q R S T U 
+
+---------------------------------------------------------------------------------------
+
+5)
+
+import java.util.Scanner;
+class Main
+{
+    public static void main(String args[]){ 
+        Scanner sc=new Scanner(System.in);
+        System.out.print("Enter No : " );
+        int no=sc.nextInt();
+        int a=65;
+        for(int i=1 ;i<=no;i++) // outer for
+        {
+        	for(int j=1;j<=i;j++) { // inner for 
+        	    System.out.print((char)a+" ");
+         	}
+         	a++;
+    	System.out.println();
+        } // i++
+    }
+}
+
+OUTOUT :
+
+Enter No : 5
+A 
+B B 
+C C C 
+D D D D 
+E E E E E 
+
+---------------------------------------------------------------------------------------------
+
+
+6) PASCAL TRIANGLE ( IMPORTANT ): 
+ 
+
+import java.util.Scanner;
+class Main
+{
+    public static void main(String args[]){ 
+        Scanner sc=new Scanner(System.in);
+        System.out.print("Enter No : " );
+        int no=sc.nextInt();
+        int c=1;
+        for(int i=0 ;i<no;i++) // outer for
+        {
+        	for(int j=0;j<=i;j++) { // inner for 
+        	    if(j==0){
+        	       c=1;
+        	    }
+        	    else{
+        	        c=c*(i-j+1)/j;
+        	    }
+        	    System.out.print(c+" ");
+         	}
+    	System.out.println();
+        } // i++
+    }
+}
+
+
+OUTPUT :
+
+Enter No : 5
+1 
+1 1 
+1 2 1 
+1 3 3 1 
+1 4 6 4 1 
+
+--------------------------------------------------------------------------------
+
+ARRAY 
+
+Can store more than one element in a single variable name
+Types:
+1.Single
+2.Multiple
+     1. Two Dim
+     2. Three Dim
+Array sysntax
+    datatupe variableName [] = new datatype [size];
+[] - Subscript 
+within subscript can pass the size 
+-> Array index starts with 0
+-> In java array also consider as an object 
+
+Single
+int arr[]=new int[2];
+
+Two 
+int arr[][]=new int [2][2];
+
+Three 
+int arr[][][]=new int[2][2][2];
+
+---------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------
+
+
+TWO DIMENTIONAL ARRAY :
+
+7) 
+
+import java.util.Scanner;
+class Main
+{
+    public static void main(String args[]){ 
+        Scanner sc=new Scanner(System.in);
+        System.out.print("Enter No : " );
+        int a=1;
+        int no=sc.nextInt();
+        int arr[][] = new int [no][no];
+        for(int i=0 ;i<no;i++) // outer for
+        {
+            for(int j=0;j<no;j++){
+                arr[i][j]=a++;
+                System.out.print(arr[i][j]+" ");
+            }
+            System.out.println(" ");
+    	}
+    }
+}
+
+OUTPUT :
+
+Enter No : 5
+1 2 3 4 5  
+6 7 8 9 10  
+11 12 13 14 15  
+16 17 18 19 20  
+21 22 23 24 25  
+
+-------------------------------------------------------------------------------------------
+
+8)
+
+import java.util.Scanner;
+class Main
+{
+    public static void main(String args[]){ 
+        Scanner sc=new Scanner(System.in);
+        System.out.print("Enter No : " );
+        int a=1;
+        int no=sc.nextInt();
+        int arr[][] = new int [no][no];
+        for(int k=0;k<no;k++){
+           System.out.println("Matrix "+k);
+           for(int i=0 ;i<no;i++) // outer for
+           {
+               for(int j=0;j<no;j++){
+                   arr[i][j]=a++;
+                   System.out.print(arr[i][j]+" ");
+               }
+              System.out.println(" ");
+    	  }
+    	  System.out.println();
+       }
+    }
+}
+
+
+OUTPUT :
+
+Enter No : 3
+Matrix 0
+1 2 3  
+4 5 6  
+7 8 9  
+
+Matrix 1
+10 11 12  
+13 14 15  
+16 17 18  
+
+Matrix 2
+19 20 21  
+22 23 24  
+25 26 27  
+
+---------------------------------------------------------------------------------------
+
+9)
+
+import java.util.Scanner;
+class Main
+{
+    public static void main(String args[]){ 
+        Scanner sc=new Scanner(System.in);
+        System.out.print("Enter No : " );
+        int a=1;
+        int no=sc.nextInt();
+        int arr1[][][] = new int [no][no][no];
+        int arr2[][][] = new int [no][no][no];
+        int arr3[][][] = new int [no][no][no];
+        for(int k=0;k<no;k++){
+           System.out.println("Matrix "+k);
+           for(int i=0 ;i<no;i++) // outer for
+           {
+               for(int j=0;j<no;j++){
+                   arr1[k][i][j]=a;
+                   arr2[k][i][j]=arr1[k][i][j];
+                   arr3[k][i][j]=arr2[k][i][j]+arr1[k][i][j];
+                   System.out.print(arr3[k][i][j]+" ");
+                   a=a+10;
+               }
+              System.out.println(" ");
+    	  }
+    	  System.out.println();
+       }
+    }
+}
+
+OUTPUT :
+
+Enter No : 3
+Matrix 0
+2 22 42  
+62 82 102  
+122 142 162  
+
+Matrix 1
+182 202 222  
+242 262 282  
+302 322 342  
+
+Matrix 2
+362 382 402  
+422 442 462  
+482 502 522  
+
+-------------------------------------------------------------------------------
+
+-> java only supports memory saving 
+
+10)
+
+import java.util.Scanner;
+class Main
+{
+    public static void main(String args[]){ 
+        Scanner sc=new Scanner(System.in);
+        System.out.print("Enter No : " );
+        int a=101;
+        int no=sc.nextInt();
+        int arr[][] = new int [no][no];
+        for(int i=0;i<no;i++){
+            System.out.print("Enter Col size: ");
+            arr[i] = new int[sc.nextInt()];  // to create coloumn size
+        }
+        for(int i=0 ;i<no;i++) // outer for
+        {
+            a=101;
+            for(int j=0;j<arr[i].length;j++){
+                arr[i][j]=a++;
+                System.out.print(arr[i][j]+" ");
+            }
+            System.out.println(" ");
+    	}
+    }
+}
+
+OUTPUT :
+
+Enter No : 3
+Enter Col size: 5
+Enter Col size: 10
+Enter Col size: 7
+101 102 103 104 105  
+101 102 103 104 105 106 107 108 109 110  
+101 102 103 104 105 106 107  
+
+---------------------------------------------------------------------------------
+
+Jagged Arrary
+
+A jagged array (also called a ragged array or irregular array) is an array of arrays where each inner array (or "row") can have a different length.
+
+
+11) combining 3 different array into one :
+
+class Main
+{
+    public static void main(String args[]){ 
+        int d1[]={101,102,103,104,105,106,107,108,109,110};
+        int d2[]={101,102,103,104,105};
+        int d3[]={101,102,103};
+        int twoDim[][] = {d1,d2,d3};
+        for(int i=0 ;i<twoDim.length;i++) 
+        {
+            for(int j=0;j<twoDim[i].length;j++){
+                System.out.print(twoDim[i][j]+" ");
+            }
+            System.out.println(" ");
+    	}
+    }
+}
+
+
+OUTPUT :
+101 102 103 104 105 106 107 108 109 110  
+101 102 103 104 105  
+101 102 103  
+
+--------------------------------------------------------------------------------------------------
+
+import java.io*;
+import java.util.*;
+class Main{
+    public static void main(String args[]){ 
+        int d1[]={7,1,8,,9,7,0};
+        Arrays.sort(d1);
+        for(int i:d1){          // enhanced for loop
+            System.out.print(i+" ");
+        }
+    }
+}
+
+-------------------------------------------------------------------------------------
+What is traversal in Array ?
+Visiting all cells.
+------------------------------------
+
+class Main {
+public static void main(String args[])
+{
+     int[][] mat={{1,2,3},{4,5,6},{7,8,9}};
+        int n=mat.length;
+        int sum=0;
+        for(int i=0;i<n;i++)
+        {
+            sum=sum+mat[i][i]; // Primary sum
+            System.out.println("Primary sum : row - " + i + " col - " + i + " and  sum = " + sum);
+            sum=sum+mat[i][n-1-i]; // Secondary sum
+
+            System.out.println("secondary sum : row - " + i + " col - " + (n-1-i) + " and  sum = " + sum);
+        }
+        if(n%2==1)
+        {
+         System.out.println("Matrix Mid value :" + mat[n/2][n/2]);
+           sum=sum-mat[n/2][n/2];
+}
+        System.out.println("Sum without duplicate : "+ sum);
+    }
+}
+
+
+OUTPUT :
+
+Primary sum : row - 0 col - 0 and  sum = 1
+secondary sum : row - 0 col - 2 and  sum = 4
+Primary sum : row - 1 col - 1 and  sum = 9
+secondary sum : row - 1 col - 1 and  sum = 14
+Primary sum : row - 2 col - 2 and  sum = 23
+secondary sum : row - 2 col - 0 and  sum = 30
+Matrix Mid value :5
+Sum without duplicate : 25
+
+--------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------
+
+DAY 5
+
+
+-> Default value of each cell is 0. Because of int datatype
+
+1) Leetcode 59
+
+STEP 1:
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		System.out.print("Enter No: ");
+		int n=sc.nextInt();
+		int matrix[][] =new int[n][n];
+		int r, c ;
+		for(int i=0;i<n;i++){
+		    for(int j=0;j<n;j++){
+		        System.out.print(matrix[i][j] +" ");
+		    }
+		    System.out.println();
+		}
+	}
+}
+
+OUTPUT :
+
+Enter No: 5
+0 0 0 0 0 
+0 0 0 0 0 
+0 0 0 0 0 
+0 0 0 0 0 
+0 0 0 0 0 
+
+
+STEP 2 :
+
+-> Spiral Matrix :
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		System.out.print("Enter No: ");
+		int n=sc.nextInt();
+		int matrix[][] =new int[n][n];
+		int r, c , num=1;
+		for(r=0; r<(n+1)/2 ; r++){
+		    for(c=r ; c<n-r ; c++){  // Fill top rows
+		        matrix[r][c] = num++; 
+		    }
+		}
+		for(int i=0;i<n;i++){
+		    for(int j=0;j<n;j++){
+		        System.out.print(matrix[i][j] +" ");
+		    }
+		    System.out.println();
+		}
+	}
+}
+
+OUTPUT :
+
+Enter No: 5
+1 2 3 4 5 
+0 6 7 8 0 
+0 0 9 0 0 
+0 0 0 0 0 
+0 0 0 0 0 
+
+
+STEP 3 :
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		System.out.print("Enter No: ");
+		int n=sc.nextInt();
+		int matrix[][] =new int[n][n];
+		int r, c , num=1;
+		for(r=0; r<(n+1)/2 ; r++){
+		    for(c=r ; c<n-r ; c++){  // Fill top rows
+		        matrix[r][c] = num++; 
+		    }
+		    for(c=r+1 ; c<n-r ; c++){  // Fill last coloumn
+		        matrix[c][n-r-1] = num++; 
+		    }
+		    for(c=n-r-2 ; c>=r ; c--){  // Fill last rows
+		        matrix[n-r-1][c] = num++; 
+		    }
+		}
+		for(int i=0;i<n;i++){
+		    for(int j=0;j<n;j++){
+		        System.out.print(matrix[i][j] +"\t");
+		    }
+		    
+		    System.out.println();
+		}
+	}
+}
+
+
+OUTPUT :
+
+Enter No: 5
+1	2	3	4	5	
+0	14	15	16	6	
+0	0	21	17	7	
+0	20	19	18	8	
+13	12	11	10	9	
+
+
+STEP 4 :
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		System.out.print("Enter No: ");
+		int n=sc.nextInt();
+		int matrix[][] =new int[n][n];
+		int r, c , num=1;
+		for(r=0; r<(n+1)/2 ; r++){
+		    for(c=r ; c<n-r ; c++){  // Fill top rows
+		        matrix[r][c] = num++; 
+		    }
+		    for(c=r+1 ; c<n-r ; c++){  // Fill last coloumn
+		        matrix[c][n-r-1] = num++; 
+		    }
+		    for(c=n-r-2 ; c>=r ; c--){  // Fill last rows
+		        matrix[n-r-1][c] = num++; 
+		    }
+		    for(c=n-r-2 ; c>r ; c--){  // Fill First coloumn
+		        matrix[c][r] = num++; 
+		    }
+		}
+		for(int i=0;i<n;i++){
+		    for(int j=0;j<n;j++){
+		        System.out.print(matrix[i][j] +"\t");
+		    }
+		    
+		    System.out.println();
+		}
+	}
+}
+
+
+OUTPUT :
+Enter No: 5
+1	2	3	4	5	
+16	17	18	19	6	
+15	24	25	20	7	
+14	23	22	21	8	
+13	12	11	10	9	
+
+----------------------------------------------------------------------------------------------------
+
+2) Solution for Charkravyuha Problem (TCS ) :
+
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		System.out.print("Enter No: ");
+		int n=sc.nextInt();
+		int matrix[][] =new int[n][n];
+		int r, c , num=1;
+		for(r=0; r<(n+1)/2 ; r++){
+		    for(c=r ; c<n-r ; c++){  // Fill top rows
+		        matrix[r][c] = num++; 
+		    }
+		    for(c=r+1 ; c<n-r ; c++){  // Fill last coloumn
+		        matrix[c][n-r-1] = num++; 
+		    }
+		    for(c=n-r-2 ; c>=r ; c--){  // Fill last rows
+		        matrix[n-r-1][c] = num++; 
+		    }
+		    for(c=n-r-2 ; c>r ; c--){  // Fill First coloumn
+		        matrix[c][r] = num++; 
+		    }
+		}
+		int pp=1;
+		System.out.println("(0,0)");
+		for(int i=0;i<n;i++){
+		    for(int j=0;j<n;j++){
+		        if( matrix[i][j] %11 == 0){
+		            pp++ ;
+		            System.out.println("("+i+","+j+")");
+		        }
+		    }
+		}
+		System.out.println("Total Powerpoints: "+pp);
+		for(int i=0;i<n;i++){
+		    for(int j=0;j<n;j++){
+		        System.out.print(matrix[i][j] +"\t");
+		    }
+		    
+		    System.out.println("\n");
+		}
+	}
+}
+
+
+OUTPUT :
+
+Enter No: 5
+(0,0)
+(3,2)
+(4,2)
+Total Powerpoints: 3
+1	2	3	4	5	
+
+16	17	18	19	6	
+
+15	24	25	20	7	
+
+14	23	22	21	8	
+
+13	12	11	10	9	
+
+
+--------------------------------------------------------------------------------------------
+
+-> In java there are 3 classes to handle String
+
+1. Stringn -  Introduced in jdk (1.0)
+2. StringBuffer - Introduced in jdk (1.5)
+3. StringBuilder - Introduced in jdk (1.5)
+
+All the three Strings 
+----------------------------------------------
+Long Term Support verion 
+1,17,21,25
+----------------------------------------------
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		System.out.print("Enter Name in Capital: ");
+		String name = sc.next();           //  to scan only one word
+		System.out.println(name.toLowerCase());
+	}
+}
+// name.toUpperCase()
+
+-------------------------------------------------------------------------------------------
+
+import java.util.Scanner; 
+class Main
+{
+    public static void main(String args[]){  
+        Scanner sc=new Scanner(System.in);   
+        String ename="  Vijaya Nagarajan ";
+        String company="Zoho";
+        String email="vijaya@zoho.com";
+        String password="Java@123";
+        String msg="Welcome to Zoho Corporation";
+        String fileName="Resume.pdf";
+        System.out.println("Length of Name: "+ename.length());
+        System.out.println("Length of Name: "+ename.trim().length());
+        ename=ename.trim();
+        System.out.println("Last char of Name: "+ename.charAt(ename.length()-1));
+        System.out.println("Substring 1: "+email.substring(7));         // from only and end 
+        System.out.println("Substring 2: "+email.substring(7,11));     // from ...to
+        System.out.println("Substring 3: "+email.substring(7,email.length()));   // till last
+        System.out.println("Starts with ? "+msg.startsWith("We"));    // Case sensitive
+        System.out.println("Ends with ? "+fileName.endsWith("pdf")); 
+        System.out.println("----------STRING COMPARISION ------------ ");
+        System.out.println(password=="Java@123"); 
+        System.out.println("Compare Password : "+ password.equals("Java@123") );
+        System.out.println("Compare Password : "+ password.equals("java@123") ); 
+        System.out.println("Compare Password : "+ password.equalsIgnoreCase("java@123") ); 
+        System.out.println("---------------------------------------");
+        System.out.println("Replacing : "+email.replace("zoho","google"));
+        String ipAddress = "120.01.01.155";
+        System.out.println("Replacing IP Address : "+ipAddress.replace(".","-"));
+        System.out.println("Index of @ in Email : "+email.indexOf("@"));
+        System.out.println("Index of o in msg : "+ msg.lastIndexOf("o"));
+        System.out.println("Changing Company Name : "+company.concat(" Pvt Ltd"));
+    }
+}
+
+//  == to compare two int values
+//  equals to comapre string
+
+OUTOUT :
+
+Length of Name: 19
+Length of Name: 16
+Last char of Name: n
+Substring 1: zoho.com
+Substring 2: zoho
+Substring 3: zoho.com
+Starts with ? true
+Ends with ? true
+----------STRING COMPARISION ------------ 
+true
+Compare Password : true
+Compare Password : false
+Compare Password : true
+---------------------------------------
+Replacing : vijaya@google.com
+Replacing IP Address : 120-01-01-155
+Index of @ in Email : 6
+Index of o in msg : 25
+Changing Company Name : Zoho Pvt Ltd
+
+-------------------------------------------------------------------------------------------
+
+
+import java.util.Scanner; 
+class Main
+{
+    public static void main(String args[]){  
+        String company="Zoho";
+       char ch[] = company.toCharArray();
+       for(char c:ch)
+            System.out.print(c+"-");
+    }
+}
+
+
+OUTPUT:
+
+Z-o-h-o-
+
+-------------------------------------------------------------------------------------------
+
+
+class Main
+{
+    public static void main(String args[]){  
+        System.out.println("* ".repeat(100));
+    }
+}
+
+
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+
+-------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------
+
+DAY 6 :
+
+JVM - Java Virtual Machine
+-> Create a class file
+
+JRE - Java Runtime Environment
+-> Run that class file
+
+Java supports sand box security
+
+
+443
+
+Wrapper Class
+
+-> All datatype has a separate class named wrapper class
+It has some predefined method
+
+     DataType        Wrapper class
+1.   int             Integer
+2.   float           Float
+3.   char            Character
+4.   double          Double
+5.   byte            Byte
+6.   short           Short
+7.   boolean         Boolean
+
+-> All wrapper class stored in java.lang
+-------------------------------------------------------------------
+
+import java.util.Scanner;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc=new Scanner(System.in);
+	    System.out.println(Integer.sum(10,20));
+	    System.out.println(Integer.max(10,20));
+	    System.out.println(Integer.min(10,20));
+	    
+	}
+}
+
+ 
+OUTPUT :
+30
+20
+10
+
+-------------------------------------------------------------------------
+Wrapper class
+> it is used to cnvert a primitive type into object
+> Wrapper primitive contents into object is called boxing
+> The reverse process(i.e Object to primitive types ) is called unboxing 
+> Auto unboxing 
+     No need to call methods to unboxing
+> Auto widening - The data is automatically convert from 
+  byte to short , short to int , int to long , long to float , float to double 
+
+Example of Auto widening :
+short s=10;
+int i=s;
+
+Example of Type casting :
+int i=10;
+short s=(short ) i;
+-----------------------------------------------------------------------------
+Auto Boxing :
+
+import java.util.Scanner;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc=new Scanner(System.in);
+	    System.out.println("Auto Boxing : ");
+	    int i=20;
+	    Integer i1 = new Integer(i);
+	    System.out.println(i1);
+	    
+	    float f=12.50f;
+	    Float f1= new Float(f);
+	    System.out.println(f1);
+	    
+	    char c='N';
+	    Character c1=new Character (c);
+	    System.out.println(c1);
+	    
+	}
+}
+
+
+OUTPUT :
+
+Auto Boxing : 
+20
+12.5
+N
+----------------------------------------------------------------------------
+Auto Unboxing :
+
+import java.util.Scanner;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc=new Scanner(System.in);
+	    System.out.println("Auto Unboxing : ");
+	    
+	    Integer i1 = new Integer(15);    // Wrapper cls obj
+	    int i=i1;
+	    System.out.println(i);
+	    
+	    Float f1= new Float(12.50f);
+	    float f=f1;
+	    System.out.println(f);
+	    
+	    Character c1=new Character ('T');
+	    char c=c1;
+	    System.out.println(c);
+	    
+	}
+}
+
+OUTPUT :
+Auto Unboxing : 
+15
+12.5
+T
+----------------------------------------------------------------------------
+Constructor :
+> If a class name and a method name are same 
+> Whenever we create obj to that class , constructor invokes automatically
+> We no need to call it
+> If you call a constructor , it returns error
+> By default constructor is public
+> Don't use any return type to a constructor
+
+----------------
+> Every wrapper cls has 2 constructor
+> First constructor parameter datatype is int
+> Second constructor parameter datatype is String class
+> But Character wrapper cls has only one constructor
+> Float has three constructor 1.int  2.String  3.double
+-----------------------------------------------------------------------------
+
+import java.util.Scanner;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc=new Scanner(System.in);
+	    int i=0;
+	    long l=0L;
+	    float f=0.0f;
+	    double d= 0.0D;
+	    System.out.println("Narrowing : ");
+	    
+	    Float f1 =new Float("23.50");  // Calling constructor
+	    i=f1.intValue();
+	    System.out.println(i);
+	    
+	    // store a Double String type into a long primitive type
+	    Double d1=new Double("35.09");
+	    l=d1.longValue();
+	    System.out.println(l);
+	}
+}
+
+OUTPUT :
+Narrowing : 
+23
+35
+--------------------------------------------------------------------------------
+Exception Handling :
+ 
+Types of Error :
+> Compile time error
+   1. Missing semicolon.
+   2. Missing brackets in classes or methods.
+   3. Missing double quotes in strings.
+   4. Use of undeclared variables.
+   5. Incompatible types in assignments/initialization.
+   6. Bad reference to objects.
+   7. Use of = in place of ==operator.
+   8. An attempt to access a nonexisting file(FileNotFoundException).
+
+> Runtime error : Sometimes a program may compile successfully creating the .clas file but may not run properly.
+   Such programs may produce wrong results due to wrong logic. 
+	1. Dividing by zero(ArithmeticException).
+	2. Accessing an element that is out of bounds of an array (ArrayIndexOutOfBoundsException).
+	3. Trying to store a value an array of an incompatible class or     type(ArrayStoreException).
+	4. Passing a parameter that is not a valid range or value for a method.
+	5. Converting invalid string to a number.*/
+
+> Logical error : 
+  1. age>120
+  2.Average >100
+-------------------------------------------------------------------------------
+Keyword :
+>try
+>catch
+>finally
+>throw
+>throws
+-------------------------------------------------------------------------------
+
+import java.util.Scanner;
+public class Main
+{
+	public static void main(String[] args) {
+	   Scanner sc=new Scanner(System.in);
+	   int invalid=0,valid=0,num;
+	   for(int i=0;i<args.length;i++){
+	       try{
+	           num=Integer.parseInt(args[i]);
+	           valid++;
+	       }catch(Exception e){
+	           invalid++;
+	           continue;
+	       }
+	   }
+	   System.out.println("Valid Number : "+valid);
+	   System.out.println("Invalid Number : "+invalid);
+	}
+}
+
+OUTPUT :
+C:\Users\Student\Documents\Placement>java Main Tanu 12 z 45 29.0 Shaniya
+Valid Number : 2
+Invalid Number : 4
+-------------------------------------------------------------------------------
+// User Defined Exception
+
+import java.util.*;
+class NGPException  extends Exception{
+    public NGPException(String msg){
+        super(msg);
+    }
+}
+public class Main
+{
+	public static void main(String[] args) 
+	    {
+	       try{
+	           
+	       int age=225;
+	       
+	       if(age>=120){
+	            throw new NGPException ("Check vote Ageeeeeee");
+	        }
+	        else{
+	            System.out.println("Valid Age " );
+	        }
+	       }
+	       catch(Exception e){
+	           System.out.println(e.getMessage());
+	       }
+	}
+}
+
+OUTPUT  :
+
+Check vote Ageeeeeee
+-------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
