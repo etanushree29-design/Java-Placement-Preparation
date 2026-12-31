@@ -1,0 +1,1066 @@
+DAY 12 :
+
+Polymorphism :
+
+1. Static
+     > function / method / constructor overloading
+     > Operator overloading ( java doesn't support )
+
+2.Dynamic
+     > Overriding 
+-------------------------------------------------------------------------------------
+// Method overloading :
+
+ > Method signature - same Method name , no of parameter , data types of parameter
+ > If a class has more than method in same name , its called method overloading.
+
+class Emp{
+    String name;
+    int sal,regno;
+    public void display(){
+        System.out.println("From default method");
+    }
+    public void display(String name){
+        this.name= name;
+    }
+    public void display(int regno,int sal){
+        this.regno=regno;
+        this.sal=sal;
+        System.out.println("Name :"+name);
+        System.out.println("Reg No :"+regno);
+        System.out.println("Salary :"+sal);
+    }
+}
+public class Main
+{
+	public static void main(String[] args) {
+	    Emp e = new Emp();
+	    e.display();
+	    e.display("Tanu");
+	    e.display(54,100000);
+	}
+}
+
+
+OUTPUT :
+From default method
+Name :Tanu
+Reg No :54
+Salary :100000
+-----------------------------------------------------------------------------
+// Static function overloading :
+
+class Emp{
+    static String name;
+    static int sal,regno;
+    static void display(){
+        System.out.println("From default static function");
+    }
+    static void display(String name){
+        Emp.name= name;
+    }
+    static void display(int regno,int sal){
+        Emp.regno=regno;
+        Emp.sal=sal;
+        System.out.println("Name :"+name);
+        System.out.println("Reg No :"+regno);
+        System.out.println("Salary :"+sal);
+    }
+}
+public class Main
+{
+	public static void main(String[] args) {
+	    Emp.display();
+	    Emp.display("Sha");
+	    Emp.display(44,200000);
+	}
+}
+
+OUTPUT :
+From default static function
+Name :Sha
+Reg No :44
+Salary :200000
+-----------------------------------------------------------------------------
+// Constructor overloading :
+
+class Emp{
+    String name;
+    int sal,regno;
+    public Emp(){
+        System.out.println("From default Constructor");
+    }
+    public Emp(String name){
+        this.name= name;
+        System.out.println("Name :"+name);
+
+    }
+    public Emp(int regno,int sal){
+        this.regno=regno;
+        this.sal=sal;
+        System.out.println("Name :"+name);
+        System.out.println("Reg No :"+regno);
+        System.out.println("Salary :"+sal);
+    }
+}
+public class Main
+{
+	public static void main(String[] args) {
+	    Emp e = new Emp();
+	    e = new Emp("Sha");
+	    e = new Emp(44,200000);
+	}
+}
+
+Output :
+From default Constructor
+Name :Sha
+Reg No :44
+Salary :200000
+-----------------------------------------------------------------------------
+Overriding 
+
+> If a baseb class and sub class has same signature method , the sub class method only will work
+
+// Method Overriding :
+
+class Emp{
+    String Empname;
+    void display(){
+        System.out.println("Mr. "+Empname);
+
+    }
+}
+class Manager extends Emp{
+    String Mname;
+    void display(){
+        System.out.println("Employee Name :  "+Empname);
+        System.out.println("Manager Name : "+Mname);
+    }
+}
+public class Main{
+	public static void main(String[] args) {
+	    Manager m = new Manager();
+	    m.Empname = "Tanu";
+	    m.Mname="Sha";
+	    m.display();
+	}
+}
+
+Output :
+Employee Name : Tanu
+Manager Name : Sha
+-----------------------------------------------------------------------------
+@Override - One of the annotation.Its gives information to the compiler
+
+@ - ANNOTATION  
+
+class Emp 
+{
+    String Empname;
+    void display()  {
+        System.out.println("Employee Name : " + Empname);
+    }
+}
+class Manager extends Emp {
+    String Manname;
+    @Override
+    void display() {
+        super.display(); // Calls parent class display()
+        System.out.println("Manager Name : " + Manname);
+    }
+}
+class Main {
+    public static void main(String args[]) {
+        Manager m = new Manager();
+        m.Empname = "ABC";
+        m.Manname = "XYZ";
+        m.display();
+    }
+}
+
+OUTPUT :
+Employee Name : ABC
+Manager Name : XYZ
+-----------------------------------------------------------------------------
+class Emp 
+{
+    public Emp()  {
+        System.out.println("From base class Constructor");
+    }
+}
+class Manager extends Emp {
+  
+    public Manager() {
+        System.out.println("Sub class Constructor");
+    }
+}
+class Main {
+    public static void main(String args[]) {
+        Manager m = new Manager();
+    }
+}
+
+OUTPUT :
+From base class Constructor
+Sub class Constructor
+
+// base class tha 1st wrk aagum
+-----------------------------------------------------------------------------
+=> Super method :
+    > Used to pass value(s) to base class constructor.
+    > Always super method should be first statement of subclass constructor.
+
+
+class Emp {
+    String name;
+    public Emp(String name)  {
+        this.name=name;
+    }
+}
+class Manager extends Emp {
+    String mname;
+    public Manager(String ename, String mname) {
+        super(ename);
+        this.mname=mname;
+        System.out.println("Emp Name : "+name);
+        System.out.println("Manager Name : "+mname);
+    }
+}
+class Main {
+    public static void main(String args[]) {
+        Manager m = new Manager("ABC","XYZ");
+    }
+}
+
+OUTPUT :
+Emp Name : ABC
+Manager Name : XYZ
+-----------------------------------------------------------------------------
+// this() and super() must be the very first statement inside a constructor , and becoz of this rule , you cannot use both in same constructor .
+-----------------------------------------------------------------------------
+
+instanceof -  is the operator keyword
+> Its used to check an obj belongs or compatible to particular class
+
+class A { int i, j; }
+class B { int i, j; }
+class C extends A { int k; }
+class Main {
+    public static void main(String args[]) {
+        A a = new A();
+        B b = new B();
+        C c = new C();
+        if(a instanceof A)
+            System.out.println("a is instance of A");
+        if(b instanceof B)
+            System.out.println("b is instance of B");
+        if(c instanceof C)
+            System.out.println("c is instance of C");
+        if(c instanceof A)
+            System.out.println("c can be cast to A");
+        if(a instanceof C){
+            System.out.println("a can be cast to C");
+        }
+        else {
+            System.out.println("a can not be cast to C");
+        }
+        System.out.println();
+    }
+}
+
+OUTPUT :
+a is instance of A
+b is instance of B
+c is instance of C
+c can be cast to A
+a can not be cast to C
+-----------------------------------------------------------------------------
+
+> All the three String , StringBuilder has toString method
+> Declaration Syntax :
+   public java.lang.String toString();
+> toString is the override method
+
+
+class Test{
+    public String toString(){    // if we give tostring then O/P => Test@1dbd16a6
+        String s ="This is from Test class";
+        return s;
+    }
+}
+class Main {
+    public static void main(String args[]) {
+        Test t = new Test();
+        System.out.println(t);
+    }
+}
+OUTPUT :
+This is from Test class
+-----------------------------------------------------------------------------
+
+Name					Convention
+
+class name	-   should start with uppercase letter and be a noun e.g. String, Color, Button, System, Thread etc.
+interface name	-   should start with uppercase letter and be an adjective e.g. Runnable, Remote, ActionListener etc.
+method name	-   should start with lowercase letter and be a verb e.g. actionPerformed(), main(), print(), println() etc.
+variable name	-   should start with lowercase letter e.g. firstName, orderNumber etc.
+package name	-   should be in lowercase letter e.g. java, lang, sql, util etc.
+constants name	-   should be in uppercase letter. e.g. RED, YELLOW, MAX_PRIORITY etc.
+
+-----------------------------------------------------------------------------
+
+We can copy an array values / elements from one array to another in 3 ways :
+1.by assigning
+2.clone method
+3.System.arraycopy method
+
+> In system copy we can give range to copy elements but not in by assigning and clone method
+> In 1 & 2 they copy all the elements
+
+// 1 & 2 :
+
+class Main {
+    public static void main(String args[]) {
+        int arr1[] = {10,20,30};
+        int arr2[]=arr1;   // by assigning 
+        int arr3[]=arr2.clone();  // using clone method
+        System.out.println("Ref of arr1 : "+arr1);        
+        System.out.println("Ref of arr2 : "+arr2);
+        System.out.println("Ref of arr3 : "+arr3);
+        System.out.println("");
+        for(int i1 : arr1)
+            System.out.print(" "+i1);
+        System.out.println("");
+        for(int i2 : arr2)
+            System.out.print(" "+i2);
+        System.out.println("");
+        for(int i3 : arr3)
+            System.out.print(" "+i3);
+    }
+}
+
+OUTPUT :
+Ref of arr1 : [I@2b2fa4f7
+Ref of arr2 : [I@2b2fa4f7
+Ref of arr3 : [I@7ad041f3
+
+ 10 20 30
+ 10 20 30
+ 10 20 30
+
+// 3 :
+
+class Main {
+    public static void main(String args[]) {
+        int arr1[] = {10,20,30,40,50};
+        int hold[] ={100,90,80,70,60,50,40,30,20,10};
+        
+        // System.arraycopy(source array , source array index ,target array , target array index , source length);
+        // target array index , number of element 
+        
+        System.arraycopy(arr1,0,hold,0,arr1.length);
+        
+        System.out.println("");
+        for(int i: hold)
+            System.out.print(" "+i);
+    }
+}
+
+OUTPUT :
+10 20 30 40 50 50 40 30 20 10
+-----------------------------------------------------------------------------
+-----------------------------------------------------------------------------
+
+ DAY 13
+
+Method Signature Rules (Java):
+1. Method name 2. Number of arguments 3. Types of arguments - Duplicate Method
+❌ Compiler error
+
+Method Overloading
+> Same method name but:
+> Different number of arguments → ✅ Overloading
+> Same number of arguments but different types → ✅ Overloading
+
+Compiler Checking Order
+> First Checks method name
+> If same → checks number of arguments
+> If same → checks types of arguments
+
+Important Notes
+> Return type does not matter for overloading
+> Access modifiers (public, private, etc.) do not affect overloading
+-----------------------------------------------------------------------------
+Interface :
+
+> Java doesn't support multiple inheritance
+> Instead of it uses interface
+> Class implements interface
+> Interface extends interface
+> Can implements more than one interface for a class
+> Like that can implement an interface to more than one class 
+> Interface has declaration and default method implementation
+
+
+interface Calculation{
+    public int salcal(int sal);
+}
+class Emp implements Calculation{
+    public int salcal(int sal){
+        return sal+(sal*50/100);
+    }
+}
+class Manager implements Calculation{
+    public int salcal(int sal){
+        return sal+(sal*20/100);
+    }
+}
+public class Main
+{
+	public static void main(String[] args) {
+	    Calculation c;
+	    Emp e = new Emp();
+	    Manager m = new Manager();
+	    c=e;
+		System.out.println("Emp Salary : "+c.salcal(30000));
+		c=m;
+		System.out.println("Manager Salary : "+c.salcal(30000));
+	}
+}
+Output :
+Emp Salary : 45000
+Manager Salary : 36000
+-------------------------------------------------------------------------------
+
+class student {
+    int rollnumber;
+
+    void getnumber(int n) {
+        rollnumber = n;
+    }
+
+    void putnumber() {
+        System.out.println("Roll Number : " + rollnumber);
+    }
+}
+
+class Test extends student {
+    float part1, part2;
+
+    void getmarks(float m1, float m2) {
+        part1 = m1;
+        part2 = m2;
+    }
+
+    void putmarks() {
+        System.out.println("Mark obtained");
+        System.out.println("Part 1 = " + part1);
+        System.out.println("Part 2 = " + part2);
+    }
+}
+
+interface Sports {
+    float sportwt = 6.0F;
+    // void putwt();
+}
+
+class Result extends Test implements Sports {
+    float total;
+
+    public void putwt() {
+        System.out.println("Sport Wt = " + sportwt);
+    }
+
+    void display() {
+        total = part1 + part2 + sportwt;
+        putnumber();
+        putmarks();
+        putwt();
+        System.out.println("Total Score = " + total);
+    }
+}
+
+class Main {
+    public static void main(String args[]) {
+        Result stu1 = new Result();
+        stu1.getnumber(1234);
+        stu1.getmarks(27.5F, 33.0F);
+        stu1.display();
+    }
+}
+
+Output :
+Roll Number : 1234
+Mark obtained
+Part 1 = 27.5
+Part 2 = 33.0
+Sport Wt = 6.0
+Total Score = 66.5
+-------------------------------------------------------------------------------
+
+interface Addition{
+    int sum(int a , int b);
+}
+interface Subtraction{
+    int sub(int a, int b);
+}
+
+class Emp implements Addition , Subtraction{
+    public int sum(int a, int b){
+        return a+b;
+    }
+    public int sub(int a, int b){
+        return a-b;
+    }
+}
+
+class Manager implements Addition , Subtraction{
+    public int sum(int a, int b){
+        return (a+b)+500;
+    }
+    public int sub(int a, int b){
+        return (a-b)-200;
+    }
+}
+class Main {
+    public static void main(String args[]) {
+        Addition add;
+        Subtraction ded;
+        
+        Emp e = new Emp();
+        Manager m = new Manager();
+        
+        add= e;
+        ded =e;
+        System.out.println("Emp Sum Result : "+add.sum(10,5));
+        System.out.println("Emp Sub Result : "+ded.sub(10,5));
+
+        add=m;
+        ded=e;
+        System.out.println("Manager Sum Result : "+add.sum(10,5));
+        System.out.println("Manager Sub Result : "+ded.sub(10,5));
+
+    }
+}
+
+Output :
+Emp Sum Result : 15
+Emp Sub Result : 5
+Manager Sum Result : 515
+Manager Sub Result : 5
+
+-------------------------------------------------------------------------------
+Lambda Expression 
+
+> Introduced from java version 8
+> Its an unnamed function with parameters and body
+> The Lambda Expression body can be blocked of statements or an expression 
+> -> seperates the parameter and the body statements
+> Used to short code and readability
+
+-------------------------------------------------------------------------------
+// Lambda function is used only for temporary 
+
+@FunctionalInterface
+interface Print{
+    public int i(int a);
+}
+class Main {
+    public static void main(String args[]) {
+        Print p = (num) -> num+10;
+        System.out.println("Ans : " +p.i(1));
+    }
+}
+
+Output :
+Ans : 11
+
+-------------------------------------------------------------------------------
+
+@FunctionalInterface
+interface StringConcate{
+    public String con(String a,String b);
+}
+class MyClass1{
+    void display(){
+        StringConcate s=(s1,s2) -> s1+s2;
+        System.out.println("Ans : "+s.con("Hello...","World"));
+    }
+}
+class MyClass2{
+    void display(){
+        StringConcate s=(s1,s2) -> "Mr. " +s1+s2;
+        System.out.println("Ans : "+s.con("Hello...","World"));
+    }
+}
+class Main {
+    public static void main(String args[]) {
+        MyClass1 m1 = new MyClass1();
+        MyClass2 m2 = new MyClass2();
+        m1.display();
+        m2.display();
+    }
+}
+
+Output :
+Ans : Hello...World
+Ans : Mr. Hello...World
+-------------------------------------------------------------------------------
+// In interface we can define a method only by using " default "
+// default method implementation in Interface :
+
+interface Test{
+    void meth();  // method declaration
+    default void meth1(){   // default method implementation
+        System.out.println("From Default Method");
+    }
+}
+class Emp implements Test{
+    public void meth(){
+        System.out.println("From Interface Method");
+    }
+}
+class Main {
+    public static void main(String args[]) {
+        Test t ;
+        Emp e = new Emp();
+        t=e;
+        t.meth();
+        t.meth1();
+    }
+}
+Output :
+From Default Method
+From Interface Method
+-------------------------------------------------------------------------------
+
+
+import java.util.Scanner;
+
+interface Payment {
+    int finalAmount(int amount);
+
+    default String status() {
+        return "PAID";
+    }
+}
+
+class CardPayment implements Payment {
+    public int finalAmount(int amount) {
+        return amount + 10;
+    }
+}
+
+class UpiPayment implements Payment {
+    public int finalAmount(int amount) {
+        return amount;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String mode = sc.nextLine();
+        int amount = sc.nextInt();
+
+        Payment p;
+
+        if (mode.equals("CARD")) {
+            p = new CardPayment();
+        } else {
+            p = new UpiPayment();
+        }
+
+        System.out.println(p.status() + " " + p.finalAmount(amount));
+    }
+}
+
+OUTPUT :
+UPI
+1000
+PAID 1000
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+
+DAY 14
+
+> Its a common technique like looping
+> Supported lang : java , python , C# , javaScript , SQL ,...
+> Its used to search , match and validate strings , numbers and symbol
+> Java provides regex support through Pattern and Matcher classes
+> It uses some meta characters
+
+------------------------------------------------------------------------------
+
+Metacharacter	Description
+.	Matches any character except a newline.
+^	Matches the beginning of a line.
+$	Matches the end of a line.
+*	Matches 0 or more occurrences of the preceding character.
++	Matches 1 or more occurrences of the preceding character.
+?	Matches 0 or 1 occurrence of the preceding character.
+[]	Matches any one of the characters inside the brackets.
+()	Groups regular expressions.
+\	Escapes a metacharacter, indicating a literal interpretation.
+
+{}	Specifies a specific number of occurrences. {n} matches exactly n occurrences, {n,} matches n or more occurrences, {n,m} matches between n and m occurrences.
+
+\\d	Matches any digit (0-9).
+\\w	Matches any word character (alphanumeric + underscore).
+\\s	Matches any whitespace character (space, tab, newline).
+\\.	Escape Dot - Matches a literal dot.
+
+-------------------------------------------------------------------------------
+1)
+
+public class Main
+{
+	public static void main(String[] args) {
+	    String s = "12345";
+	    if(s.matches("[0-9]+"))
+		    System.out.println("Only Numbers");
+		else
+		    System.out.println("Contains Charchter or Symbol");
+	}
+}
+
+Output :
+Only Numbers
+
+-------------------------------------------------------------------------------
+2)
+public class Main{
+	public static void main(String[] args) {
+	    String s = "Ngp";
+	    if(s.matches("[a-zA-Z].+"))
+		    System.out.println("Only Character");
+		else
+		    System.out.println("Invalid");
+	}
+}
+Output:
+Only Character
+-------------------------------------------------------------------------------
+3)
+public class Main
+{
+	public static void main(String[] args) {
+	    String s = "1236549870";
+	    if(s.matches("[0-9]{10}.+"))
+		    System.out.println("Valid");
+		else
+		    System.out.println("Invalid");
+	}
+}
+Output:
+Valid
+-------------------------------------------------------------------------------
+enum TrafficLight {
+    PINK,
+    YELLOW,
+    GREEN
+}
+public class Main {
+    public static void main(String[] args) {
+        // Declare an enum variable and assign a value
+        TrafficLight si = TrafficLight.PINK;
+        if (si == TrafficLight.PINK) {
+            System.out.printf("Go! (Value: %d)%n", si.ordinal());
+        }
+    }
+}
+Output :
+Go! (Value: 0)
+-------------------------------------------------------------------------------
+ENUM in java
+
+> full form is Enumeration
+> Its a special datatype
+> Its used fixed some constant
+> Its for type safety
+
+enum OrderStatus {
+    PLACED , SHIPPED , DELIVERED , CANCELLED
+}
+public class Main {
+    public static void main(String[] args) {
+        OrderStatus s= OrderStatus.CANCELLED;
+        switch(s){
+            case PLACED:
+                System.out.println("Order Placed");
+                break;
+            case SHIPPED:
+                System.out.println("Order Shipped");
+                break;
+            case DELIVERED:
+                System.out.println("Order Delivered");
+                break;
+            case CANCELLED:
+                System.out.println("Order Cancelled");
+                break;
+        }
+    }
+}
+OUTPUT :
+Order Cancelled
+-------------------------------------------------------------------------------
+
+enum OrderStatus {
+    PLACED(101) , SHIPPED(102) , DELIVERED(103) , CANCELLED(104);
+    int value;
+    OrderStatus(int value){
+        this.value=value;
+    }
+    int getValue(){
+        return value;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        OrderStatus s= OrderStatus.SHIPPED;
+        switch(s){
+            case PLACED:
+                System.out.println("Order Placed : "+ s.getValue());
+                break;
+            case SHIPPED:
+                System.out.println("Order Shipped : "+ s.getValue());
+                break;
+            case DELIVERED:
+                System.out.println("Order Delivered : "+ s.getValue());
+                break;
+            case CANCELLED:
+                System.out.println("Order Cancelled : "+ s.getValue());
+                break;
+        }
+    }
+}
+Output :
+Order Shipped : 102
+-------------------------------------------------------------------------------
+
+File Handling :
+
+IOStream - Flow of data
+
+Source : keyboard , mouse
+Destination : screen , printer,  memory , disk , network
+
+> Java Streams are 2 types
+   Input Stream  , Output Stream
+
+Types of InputStram
+
+> FileInputStream , DataInputStream , BufferedInputStream , FilterInputStream ,
+  ObjectInputStream , ByteArrayInputStream 
+  
+Types of Output Stream :
+
+> FileOutputStream ,DataOutputStream ,BufferedOutputStream ,FilteredOutputStream ,
+  ObjectOutputStream , ByteArrayOutputStream 
+
+-> DataInputStream and DataOutputStream handles primitive datatype
+-> ObjectOutputStream and ObjectInputStream for serialization and deserialization
+
+     => All InputStream and OutputStream are stored in java.io.package
+
+-------------------------------------------------------------------------------
+> In java file handling should be within exception 
+
+import java.io.*;
+import java.util.*;
+class Main3{
+	public static void main(String[] args) {
+		File inFile = new File("Name.txt");
+		File outFile = new File ("newName.txt");
+		try{
+			FileReader ins = new FileReader(inFile);
+			FileWriter outs = new FileWriter(outFile);
+
+			int ch;
+			while((ch = ins.read()) != -1){
+				outs.write((char)ch+"*");
+			}
+			ins.close();
+			outs.close();
+		}
+		catch(Exception e){
+				
+		}
+		System.out.println("Done");
+	}
+}
+------------------------------------------------------------------------------
+// finding the storage in a system drives
+
+import java.io.*;
+import javax.swing.filechooser.FileSystemView;
+
+class Main {
+    public static void main(String args[]) {
+        try {
+            FileSystemView fsv = FileSystemView.getFileSystemView();
+            File[] drives = File.listRoots();
+
+            if (drives.length > 0 && drives != null) {
+                for (File drive : drives) {
+                    System.out.println("---------------");
+                    System.out.println("Drive Name : " + drive);
+                    System.out.println("Type of Drive : " + fsv.getSystemTypeDescription(drive));
+                    System.out.println(" Total Space : " + drive.getTotalSpace() / (1024 * 1024 * 1024) + " GB");
+
+                    System.out.println(" Free Space : " + drive.getFreeSpace() / (1024 * 1024 * 1024) + " GB");
+                    System.out.println(" Usable Space : " + drive.getUsableSpace() / (1024 * 1024 * 1024) + " GB");
+                }
+            }
+        } catch (Exception e) {
+        }
+    }
+}
+
+Output :
+--------------
+Drive Name : C:\
+Type of Drive : Local Disk
+ Total Space : 249 GB
+ Free Space : 154 GB
+ Usable Space : 154 GB
+---------------
+Drive Name : D:\
+Type of Drive : Local Disk
+ Total Space : 150 GB
+ Free Space : 102 GB
+ Usable Space : 102 GB
+---------------
+Drive Name : E:\
+Type of Drive : Local Disk
+ Total Space : 75 GB
+ Free Space : 75 GB
+ Usable Space : 75 GB
+
+------------------------------------------------------------------------------
+// to find the files and folder name stored in the particular path :
+
+import java.io.*;
+class Main5 {
+    public static void main(String args[]) {
+        try {
+            File folder= new File("C:\\Users\\Student\\Documents\\Placement");
+            File[] files = folder.listFiles();
+
+            for(File f:files){
+                if(f.isFile())
+                    System.out.println("File : "+f.getName());
+                else
+                    System.out.println("Folder : "+f.getName());
+            }
+        } catch (Exception e) {
+        }
+    }
+}
+
+Output :
+
+File : A.class
+File : B.class
+File : C.class
+File : codedpad.txt
+File : DAY 3 code.txt
+File : E.class
+File : F.class
+File : javaBulb.xlsx
+File : Main.class
+File : Main.java
+File : Main1.class
+File : Main1.java
+File : Main2.java
+File : Main3.class
+File : Main3.java
+File : Main4.class
+File : Main4.java
+File : Main5.class
+File : Main5.java
+Folder : pack1
+File : Solution.class
+File : Week 1 Placement.txt
+File : Week 2 
+
+------------------------------------------------------------------------------
+
+Serialization and Deserialization :
+
+> Serialization means converting an object into a byte
+  So we can transfer a file over network
+> Deserialization means converting an byte stream into original java Object
+
+------------------------------------------------------------------------------
+//Serialization 
+
+// Employee.java -> file
+
+import java.io.*;
+class Employee implements Serializable{
+    int id;
+    String name;
+    public Employee(int id , String name){
+        this.id=id;
+        this.name= name;
+    }
+}
+
+// Main file
+
+import java.io.*;
+class Main5 {
+    public static void main(String args[]) {
+	 try {
+              	Employee e = new Employee(1001,"Tanu");
+		ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("Employee.txt"));
+		out.writeObject(e);
+		out.close();
+		System.out.println("Written Successfully");
+         
+        } catch (Exception e) {
+        }
+    }
+}
+Output :
+Written Successfully
+------------------------------------------------------------------------------
+// Deserialization
+
+// Employee.java -> file
+
+import java.io.*;
+class Employee implements Serializable{
+    int id;
+    String name;
+    public Employee(int id , String name){
+        this.id=id;
+        this.name= name;
+    }
+}
+
+// Main file
+
+import java.io.*;
+class Main5 {
+    public static void main(String args[]) {
+	 try {
+		ObjectInputStream in = new ObjectInputStream(new FileInputStream("Employee.txt"));
+		Employee e = (Employee) in.readObject();
+		System.out.println("Emp ID : "+e.id);
+		System.out.println("Emp Name : "+e.name);
+         	in.close();
+        } catch (Exception e) {
+        }
+    }
+}
+
+OUTPUT :
+Emp ID : 1001
+Emp Name : Tanu
+------------------------------------------------------------------------------
+------------------------------------------------------------------------------
+
