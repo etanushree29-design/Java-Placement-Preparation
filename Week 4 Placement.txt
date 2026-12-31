@@ -1,0 +1,816 @@
+DAY 16
+
+Asymptotic Analysis & Bit Manipulation
+
+Algorithm :
+  process of step by step logic
+Types :
+1.Recursion   2. Sorting   3. Searching   4.LinkedList   5.Stack   6. Queue
+7. Two Pointer  8. Dynamic Programming  9.Binary Tree  10.Binary Search Tree
+11. backtracking   12. Graph   13. Sliding Window  14. Greedy
+
+Asymptotic Analysis :
+1. Time Complexity
+2. Space Complexity
+
+> We evaluate the performance of an algorithm in terms if input size.
+  (Should not measure actual running time )
+
+> It measure by Notation (Mathematical Symbol)
+
+Standard terms
+1. Best case  - Ω (Big Omega)
+2. Average case - Θ (Big Theta )
+3. worst case - O (Big O)
+
+--------------------------------------------------------------------------------------
+
+Common Time Complexity :
+
+> O(1) - Constant time
+> O(n) - Linear time
+> O(log n) - Logarithmic time
+> O(n log n) - Log-Linear time
+> O(n^2) - Quadratic time
+> O(2^n) - Exponential time
+--------------------------------------------------------------------------------------
+
+// Example - O(1) - Constant time
+class Main {
+    static void meth(int[] nums) {
+        System.out.println(nums[3]);
+    }
+
+    public static void main(String args[]) {
+        int[] nums = {10, 20, 30, 40, 50, 60, 70};
+        meth(nums);
+    }
+}
+
+OUTPUT :
+40
+--------------------------------------------------------------------------------------
+// Example - O(n) - Linear time
+class Main {
+    static void meth(int[] nums) {
+        for (int i=0; i<nums.length;i++)
+            System.out.print(nums[i]+" ");
+    }
+
+    public static void main(String args[]) {
+        int[] nums = {10, 20, 30, 40, 50, 60, 70};
+        meth(nums);
+    }
+}
+OUTPUT :
+10 20 30 40 50 60 70 
+
+--------------------------------------------------------------------------------------
+
+// Example - O(log n) - Logarithmic time
+class Main {
+    static void meth(int num) {
+        int cnt =0;
+        while(num>1){
+            num=num/2;
+            cnt++;
+            System.out.println("Step "+cnt+" -> num = " +num);
+        }
+    }
+    public static void main(String args[]) {
+        meth(16);
+    }
+}
+
+Output :
+Step 1 -> num = 8
+Step 2 -> num = 4
+Step 3 -> num = 2
+Step 4 -> num = 1
+--------------------------------------------------------------------------------------
+
+/* Traverse array once using a single loop.
+
+Explanation :
+Time grows directly with number of elements.   */
+
+--------------------------------------------------------------------------------------
+
+// Example - O(n log n) - Log-Linear time
+class Main {
+    static void meth(int num) {
+        for (int i = 1; i <= num; i++) { // O(n) time complexity
+            int n = i;
+            int cnt = 0;
+
+            while (n >= 1) { // O(log n)
+                n = n / 2;
+                cnt++;
+                System.out.println("i = " + i + " | Step " + cnt + " -> n = " + n);
+            }
+        }
+    }
+
+    public static void main(String args[]) {
+        meth(10); // Example method call
+    }
+}
+
+Output :
+i = 1 | Step 1 -> n = 0
+i = 2 | Step 1 -> n = 1
+i = 2 | Step 2 -> n = 0
+i = 3 | Step 1 -> n = 1
+i = 3 | Step 2 -> n = 0
+i = 4 | Step 1 -> n = 2
+i = 4 | Step 2 -> n = 1
+i = 4 | Step 3 -> n = 0
+i = 5 | Step 1 -> n = 2
+i = 5 | Step 2 -> n = 1
+i = 5 | Step 3 -> n = 0
+i = 6 | Step 1 -> n = 3
+i = 6 | Step 2 -> n = 1
+i = 6 | Step 3 -> n = 0
+i = 7 | Step 1 -> n = 3
+i = 7 | Step 2 -> n = 1
+i = 7 | Step 3 -> n = 0
+i = 8 | Step 1 -> n = 4
+i = 8 | Step 2 -> n = 2
+i = 8 | Step 3 -> n = 1
+i = 8 | Step 4 -> n = 0
+i = 9 | Step 1 -> n = 4
+i = 9 | Step 2 -> n = 2
+i = 9 | Step 3 -> n = 1
+i = 9 | Step 4 -> n = 0
+i = 10 | Step 1 -> n = 5
+i = 10 | Step 2 -> n = 2
+i = 10 | Step 3 -> n = 1
+i = 10 | Step 4 -> n = 0
+--------------------------------------------------------------------------------------
+
+// Example - O(n^2) - Quadratic time
+class Main {
+    static void meth(int[] nums) {
+        for (int i : nums) {
+            for (int j : nums) {
+                System.out.print("i = " + i + " | j = " + j+" ");
+            }
+            System.out.println();
+        }
+    }
+
+    public static void main(String args[]) {
+        int nums[] = {1, 2, 3, 4, 5};
+        meth(nums);
+    }
+}
+OUTPUT :
+i = 1 | j = 1 i = 1 | j = 2 i = 1 | j = 3 i = 1 | j = 4 i = 1 | j = 5
+i = 2 | j = 1 i = 2 | j = 2 i = 2 | j = 3 i = 2 | j = 4 i = 2 | j = 5
+i = 3 | j = 1 i = 3 | j = 2 i = 3 | j = 3 i = 3 | j = 4 i = 3 | j = 5
+i = 4 | j = 1 i = 4 | j = 2 i = 4 | j = 3 i = 4 | j = 4 i = 4 | j = 5
+i = 5 | j = 1 i = 5 | j = 2 i = 5 | j = 3 i = 5 | j = 4 i = 5 | j = 5
+
+--------------------------------------------------------------------------------------
+// Example - O(2^n) - Exponential time
+class Main {
+    static int meth(int n) {
+        if (n <= 1) return n;
+
+        return meth(n - 1) + meth(n - 2);
+    }
+
+    public static void main(String args[]) {
+        System.out.println(meth(5));
+    }
+}
+
+// We will Explore in dynamic programming
+// Algorithm
+
+OUTPUT :
+5
+--------------------------------------------------------------------------------------
+LC 136
+
+class Solution {
+    public int singleNumber(int[] nums) {
+        int res=0;
+        for(int num : nums){
+            res= res ^ num;
+        }
+        return res;
+    }
+}
+
+Example :
+Input: nums = [4,1,2,1,2]
+Output: 4
+
+Step 1:
+
+res =0
+nums = 4
+0 = 0000 0000
+4 = 0000 0100
+------------
+    0000 0100  = 4 
+
+Step 2:
+
+res = 4
+nums = 1
+
+4 = 0000 0100
+1 = 0000 0001
+---------------
+    0000 0101 = 5
+
+Step 3 :
+
+res = 5
+nums = 2
+
+5 = 0000 0101
+2 = 0000 0010
+------------
+    0000 0111  = 7
+
+
+Step 4 :
+
+res = 7
+nums = 1
+
+7 = 0000 0111
+1 = 0000 0001
+------------
+    0000 0110  = 6
+
+Step 5 :
+
+res = 6
+nums = 2
+
+6 = 0000 0110
+2 = 0000 0010
+------------
+    0000 0100  = 4
+
+--------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------- 
+
+
+DAY 17 
+
+
+LC 191 :
+
+ the number of set bits in its binary representation (also known as the Hamming weight).
+
+
+// >> , << - shift operator
+class Main {
+    public static void main(String args[]) {
+        byte a = 64;
+        byte b;
+        int i;
+        System.out.println("Original Value : " + a);
+        i = a >> 2;
+        b = (byte) (i >> 2);
+        System.out.println("i : " + i);
+        System.out.println("b : " + b);
+        i = a << 2;
+        System.out.println("i : " + i);
+    }
+}
+
+// 2 4 8 16 32 64 128 326 514 1028
+
+OUTPUT :
+Original Value : 64
+i : 16
+b : 4
+i : 256
+--------------------------------------------------------------------------------------
+class Solution {
+    public int rangeBitwiseAnd(int left, int right) {
+        int shift=0;
+        while(left!=right){
+            left=left>>1;
+            right=right>>1;
+            shift++;
+            //System.out.println("in While : \n Left : " + left + ", right : " + right + ", shift : " + shift);
+        }
+        //System.out.println("After While : \n Left : " + left + ", right : " + right + ", shift : " + shift);
+       return left<<shift;
+    }
+}
+public class Main{
+	public static void main(String[] args) {
+	    Solution s=new Solution();
+		System.out.println(s.rangeBitwiseAnd(5,7));
+	}
+}
+
+--------------------------------------------------------------------------------------
+
+Two Pointers :
+
+----------------------
+Two Pointers
+----------------------
+What is Two pointers?
+> It uses two index to traverse an array or string
+> It saves time
+> Can avoid nested for loop
+> Pointers can move from start to end or end to start
+
+Types of two pointers directions:
+> Start - End Traversal
+> Same Direction Traversal
+> Conditional Movement
+
+---------------------------
+Advantages :
+> Can avoid nested for loop
+> Often it improves time complexity from O(n^2) to O(n).
+--------------------------------------------------------------------------------------
+
+class Main {
+    public static void main(String args[]) {
+        int arr[] = {1, 2, 3, 4, 5, 6};
+        int left = 0, right = arr.length - 1;
+        while (left < right) {
+            //System.out.println("Left : " + left + " , Right : " + right);
+            arr[left] = arr[left] + arr[right]; // a=a+b;
+            arr[right] = arr[left] - arr[right]; // b=a-b;
+            arr[left] = arr[left] - arr[right]; // a=a-b;
+            left++;
+            right--;
+        }
+        for (int i : arr)
+            System.out.print(i + " ");
+    }
+}
+// int arr[]={1,2,3,4,5,6,7,8,9};
+// int arr[]={4,3,2,1,5,9,8,7,6 };
+
+OUTPUT :
+6 5 4 3 2 1
+--------------------------------------------------------------------------------------
+
+
+import java.util.*;
+class Main
+{
+    public static void main(String args[])
+    {
+        int arr[] = {1, 2, 3, 4, 5, 6, 7, 8, 9};
+        int n = arr.length;
+        int mid = n / 2;
+        int left = 0, right = mid - 1;
+        while (left < right)
+        {
+            arr[left] = arr[left] + arr[right]; 
+            arr[right] = arr[left] - arr[right]; 
+            arr[left] = arr[left] - arr[right]; 
+            left++;
+            right--;
+        }
+        left = n - mid;
+        right = n - 1;
+        while (left < right)
+        {
+            arr[left] = arr[left] + arr[right]; 
+            arr[right] = arr[left] - arr[right]; 
+            arr[left] = arr[left] - arr[right]; 
+            left++;
+            right--;
+        }
+        for (int i : arr)
+            System.out.print(i + " ");
+    }
+}
+
+Output :
+4 3 2 1 5 9 8 7 6 
+--------------------------------------------------------------------------------------
+
+Searching :
+
+1. Linear Search (Basic - Standard )
+2. Binary Search (To save time )
+ ---------------------------------------------------------
+// Example for Linear Search
+
+public class Main {
+    public static void main(String[] args) {
+
+        int arr[] = {1, 2, 3, 4, 5, 6, 7, 8};
+        int key = 9, flag = 0;
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] == key) {
+                flag = 1;
+                break;
+            } else {
+                flag = 0;
+            }
+        }
+        if (flag == 1) System.out.println("Element found");
+        else System.out.println("Element not found");
+    }
+}
+
+OUTPUT :
+Element found
+
+--------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------
+
+DAY 18
+
+Recursion 
+> A function / method calls itself
+> Can avoid loopings
+> It has two terms :
+   1. Base Condition 
+	- Specifies when recursion should stop
+	- Prevents infinite methods calls
+   2.Recursion call
+	- Each call should move towards the base condition
+
+Disadvantage :
+> Occupy more space
+--------------------------------------------------------------------------------------
+
+public class Main {
+    public static int sumNums(int n) {
+        // base case
+        if (n == 0) return 0;
+        return n + sumNums(n - 1); // recursive calls
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Sum of Natural Numbers : " + sumNums(5));
+    }
+}
+
+--------------------------------------------------------------------------------------
+public class Main {
+    public static int sumNums(int n) {
+        if (n == 0) return 0; // base case
+        return n + sumNums(n - 1); // recursive calls
+    }
+
+    public static void main(String[] args) { // Entry point
+        System.out.println("Sum of Natural Numbers : " + sumNums(5)); // calling nested method
+    }
+}
+// Inner method start to execute First.
+--------------------------------------------------------------------------------------
+Factorial :
+
+public class Main {
+    public static int fact(int n) {
+        if (n == 1) return 1; // base case
+        return n * fact(n - 1); // recursive calls
+    }
+
+    public static void main(String[] args) { // Entry point
+        System.out.println("Factorial Value : " + fact(5)); // calling nested method
+    }
+}
+// Inner method start to execute First.
+--------------------------------------------------------------------------------------
+
+Exercise:Print numbers in desending order using recursion
+
+import java.util.*;
+public class Main
+{
+    public static void des(int n)
+    {
+        if (n == 0) return; // base case
+
+
+        System.out.print(n+" ");
+        des(n - 1); // recursive call
+    }
+
+
+    public static void main(String[] args)
+    {
+       des(10); // calling method
+    }
+}
+OUTPUT:
+10  9  8  7  6  5  4  3  2  1
+--------------------------------------------------------------------------------------
+
+import java.util.*;
+public class Main
+{
+    public static boolean isPalindrome(String s,int left,int right)
+    {
+        if (left>=right) return true; // base case
+
+
+        if(s.charAt(left)!=s.charAt(right)) return false;
+        return isPalindrome(s,left+1,right-1);
+        
+        // recursive call
+    }
+
+
+    public static void main(String[] args)
+    {
+       String s="LIRIL";
+       System.out.println(isPalindrome(s,0, s.length()-1));// calling method
+    }
+}
+--------------------------------------------------------------------------------------
+
+// Print numbers in descending order using recursion
+
+public class Main {
+    public static void printDesc(int n) {
+        if (n == 0) return; // base case
+        System.out.print(n+" "); // print current number first
+        printDesc(n - 1); // recursive call
+    }
+    public static void main(String[] args) { // Entry point
+        printDesc(5);
+    }
+}
+OUTPUT :
+5 4 3 2 1
+--------------------------------------------------------------------------------------
+
+public class Main {
+    public static boolean isPalindrome(String s, int left, int right) {
+        if (left >= right) return true; // base case
+        if (s.charAt(left) != s.charAt(right)) return false;
+        return isPalindrome(s, left + 1, right - 1); // recursive calls
+    }
+
+    public static void main(String[] args) { // Entry point
+        String s = "LIRIL";
+        System.out.println(isPalindrome(s, 0, s.length() - 1));
+    }
+}
+// Inner method start to execute First.
+
+--------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------
+
+DAY 19
+
+Types of Recursion :
+
+1. Direct Recursion  ( Method call itself )
+    Example : Find Factorial Value
+2. Indirect Recursion  (Method call each other )
+3. Tail Recursion  ( Method call in last operation )
+   Example : Print numbers in descending order using recursion
+4. Head Recursion  (Method call before other operations )
+5. Tree Recursion  (Method calls multiple times )
+    Example : LC 2094
+6. Nested Recursion ( Recursion call is pass as an argument to another recursive call )
+
+--------------------------------------------------------------------------------------
+// Example of Head recursion
+
+public class Main
+{
+    public static void print(int n)
+    {
+        if(n==0) return ;
+
+        print(n-1); // head recursion
+        System.out.print(n + " ");
+    }
+
+    public static void main(String[] args) // Entry point
+    {
+        print(5);
+    }
+}
+OUTPUT :
+1 2 3 4 5
+--------------------------------------------------------------------------------------
+
+// Example of indirect recursion
+
+public class Main
+{
+    public static boolean isEven(int n)
+    {
+        if(n==0) return true;
+        return isOdd(n-1);
+    }
+
+    public static boolean isOdd(int n)
+    {
+        if(n==0) return false;
+        return isEven(n-1);
+    }
+
+    public static void main(String[] args) // Entry point
+    {
+        if(isEven(8))
+            System.out.println("Even Number");
+        else
+            System.out.println("Odd Number");
+    }
+}
+OUTPUT :
+Even Number
+--------------------------------------------------------------------------------------
+
+                         +------------------+
+
+                         |  Data Structure  |
+                         +--------+---------+
+                                  |
+                 +----------------+----------------+
+                 v                                 v
+            +--------+                      +--------------+
+
+            | Linear |                      |  Non-Linear  |
+            +---+----+                      +------+-------+
+
+                |                                  |
+        +-------+-------+                  +-------+-------+
+        v               v                  v               v
+   +--------+     +-----------+        +------+        +-------+
+
+   | Static |     |  Dynamic  |        | Tree |        | Graph |
+   +---+----+     +-----+-----+        +--+---+        +---+---+
+
+       |                |                 |                |
+       v                |---> Linked List |---> Binary     +--------+--------+
+   +-------+            |     |-> Singly  |                v                 v
+
+   | Array |            |     |-> Double  |---> Binary  +------+          +------+
+   +-------+            |     +-> Circular|     Search  | Heap |          | Hash |
+
+                        |                 |             +--+---+          +--+---+
+                        |---> Stack       |---> AVL        |                 |
+                        |                 |                |-> MaxHeap       |-> HashSet
+                        +---> Queue       +---> Rear-Black +-> MinHeap       +-> HashMap
+
+--------------------------------------------------------------------------------------
+
+What is DataStructure ?
+ - Data Manipulation in effective manner is called as DataStructure .
+ - Data Manipulation may sorting  , ordering , searching and filtering .
+
+Sorting - Arranging data in ascending or descending format
+Ordering - Arranging data by category .
+
+ -> Array is the first data structure concept .
+ -> It used in Fortran programming lang at 1953 .
+
+Real time example using data structure :
+
+1. GPS - Graph (To find shortest path )
+2. Social Media - Tree ( To connect users )
+3. Files and Folders - Tree
+4. OS - Queue and Stack
+5. Web Apps - HashMap
+6. SEO ( Search Engine Optimization ) - Heap
+7. Java Compiler - Stack
+--------------------------------------------------------------------------------------
+
+What is Algorithm ? 
+ - Step by step logic ( instruction ) to complete a task in efficient way .
+
+Algorithm has 5 characters :
+1. Finiteness  2. Input  3. Output  4.Effectiveness  5.Definiteness
+
+Why we need DS ?
+1. To save time  2. Save Memory space  3. Effective logic
+
+What is Programming logic ?
+ - Draft steps in algorithm
+
+Two commonly used techniques for designing algorithm are :
+Divide and Conquer
+Greedy approach
+--------------------------------------------------------------------------------------
+
+Sorting :
+1. bubble  2. Selection  3. Insertion  4.Merge  5.Quick  6. Shell  7. Heap
+                                                                                                    
+Searching :
+1.Linear  2. Binary  
+--------------------------------------------------------------------------------------
+
+Bubble Sort :
+
+=> Bubble sort algorithm:
+    * Is one of the simplest sorting algorithms
+    * Has a quadratic order of growth and is therefore suitable for sorting small lists only
+    * Works by repeatedly scanning through the list, comparing adjacent elements, and swapping them if they are in the wrong order
+
+// Example of Bubble sort
+
+public class Main
+{
+    public static void main(String[] args) // Entry point
+    {
+        int arr[]={5,2,6,7,3};
+        int temp=0;
+        int n=arr.length;
+        for(int i=0;i<n;i++)
+        {
+            for(int j=1;j<(n-i);j++)
+            {
+                if(arr[j-1]>arr[j])
+                {
+                    temp=arr[j-1];
+                    arr[j-1]=arr[j];
+                    arr[j]=temp;
+                }
+            }
+        }
+        for(int e:arr) System.out.print(e + " ");
+    }
+}
+OUTPUT :
+2 3 5 6 7
+--------------------------------------------------------------------------------------
+
+Selection Sort :
+
+=> Selection sort algorithm:
+    * Has a quadratic order of growth and is therefore suitable for sorting small lists only
+    * Scans through the list iteratively, selects one item in each scan, and moves the item to its correct position in the list
+
+public static void main(String[] args) // Entry point
+{
+    int arr[]={105,120,10,200,20};
+    int temp=0;
+    int n=arr.length;
+    for(int i=0;i<n;i++)
+    {
+        int min=i; // selecting minimum value for each pass
+        for(int j=i+1;j<n;j++)
+        {
+            if(arr[j]<arr[min])
+            {
+                min=j;
+            }
+        }
+        if(min!=i)
+        {
+            temp=arr[min];
+            arr[min]=arr[i];
+            arr[i]=temp;
+        }
+    }
+    for(int e:arr) System.out.print(e + " ");
+}
+OUTPUT :
+10 20 105 120 200 
+
+
+--------------------------------------------------------------------------------------
+
+Insertion Sort
+
+=> Insertion sort algorithm:
+    * Has a quadratic order of growth and is therefore suitable for sorting small lists only
+    * Is much more efficient than bubble sort, and selection sort, if the list that needs to be sorted is nearly sorted
+
+
+// Example of Insertion sort
+
+public class Main
+{
+    public static void main(String[] args) // Entry point
+    {
+        int arr[]={70,80,30,10,20};
+        int n=arr.length;
+        int j=0;
+
+        for(int i=1;i<n;i++)
+        {
+            int key=arr[i]; // Unsorted list
+            j=i-1; // sorted list
+            while(j>-1 && arr[j]>key)
+            {
+                arr[j+1]=arr[j]; // Adding elements into sorted list
+                j--;
+            }
+            arr[j+1]=key;
+        }
+        for(int e:arr) System.out.print(e + " ");
+    }
+}
+OUTPUT :
+10 20 30 70 80 
+
+--------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------
